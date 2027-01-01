@@ -1,0 +1,6 @@
+{
+  "challenge_module": "RootAdjunctionChallenge",
+  "solution_module": "RootAdjunction",
+  "theorem_names": ["RootAdjunction.not_linear_of_degree_two"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

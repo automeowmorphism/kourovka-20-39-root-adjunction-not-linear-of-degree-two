@@ -1,0 +1,213 @@
+\input{preamble-article}
+\newcommand{\lean}[1]{\texttt{#1}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{1}}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\hypersetup{pdftitle={A root adjunction to a free group that is not linear of degree two}}
+
+\begin{document}
+\title[A root adjunction that is not linear of degree two]{A root adjunction to a free group\\ that is not linear of degree two}
+\subjclass[2020]{Primary 20E06; Secondary 20F05, 20H20, 68V20}
+\keywords{free group, adjoining roots, linear group, one-relator group, Kourovka Notebook, Lean}
+\thanks{This text, the proof and its formalization in Lean were written by Claude Opus 5.6, an AI model of Anthropic. The formal statement was written by GPT-6.3 Astra, an AI model of OpenAI. The proof of the main theorem has been checked in Lean.}
+\date{December 2026}
+
+\begin{abstract}
+Let $F$ be the free group on $a$ and $b$, and let $w=a^4ba^2b^{-1}$. This word is not a proper power. We show that the group $\gen{F,t\mid t^2=w}$ has no faithful representation by $2\times2$ matrices over any field. This gives a negative answer to Problem 20.39 of the Kourovka Notebook, posed by A.~Jaikin-Zapirain in 2022. The proof is elementary, and it has been formalized in Lean~4 with only mathlib as a dependency.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A.~Jaikin-Zapirain asked the following question in the Kourovka Notebook \cite[20.39]{Kou}:
+\begin{quote}
+Let $F$ be a non-abelian finitely generated free group, $1\neq w\in F$, and $n\geqslant1$. Is the group $\gen{F,t\mid t^n=w}$ linear of degree $2$ over a field of characteristic $0$ if $w$ is not a proper power in $F$?
+\end{quote}
+A group is linear of degree $2$ over a field $K$ if it is isomorphic to a subgroup of $\GL_2(K)$. An element is a proper power if it has the form $v^m$ with $m\ge2$. We show that the answer is no.
+
+\begin{theorem}\label{main}
+Let $F$ be the free group on $a$ and $b$, and let $w=a^4ba^2b^{-1}$. Then $w\ne1$, the element $w$ is not a proper power in $F$, and for every field $K$ the group
+\[
+G=\gen{F,t\mid t^2=w}
+\]
+has no faithful representation in $\GL_2(K)$.
+\end{theorem}
+
+The question is motivated by another one, whether the free $\mathbb Q$-group $F^{\mathbb Q}$ is linear over a field \cite[13.39(b)]{Kou}. That group arises from $F$ by adjoining roots repeatedly. Jaikin-Zapirain proved that all its finitely generated subgroups are linear over $\mathbb Z$ \cite[Theorem~6.1]{JZ}. That theorem gives no uniform bound on the degree. For the subgroups of $F^{\mathbb Q}$ of the form $\gen{F,t\mid t^n=u}$, G.~Baumslag proved that the Magnus homomorphism into a ring of power series is injective \cite{Bau}; we rely here on the account in \cite[13.39]{Kou}. Theorem~\ref{main} says nothing about representations of degree greater than $2$, so it does not settle whether $F^{\mathbb Q}$ is linear over a field.
+
+\subsection*{Why there is an obstruction}
+Put $x=a$ and $y=bab^{-1}$, so that $w=x^4y^2$. In every representation the images of $x$ and $y$ are conjugate, and so they have the same trace and the same determinant $\delta$. By the Cayley--Hamilton theorem a square root $s$ of a $2\times2$ matrix $u$ satisfies $\tr(s)\,s=u+\det(s)$. Let $u=x^4y^2$, so that $\det s=\pm\delta^3$. If $\tr(s)=0$, then $u$ is scalar and commutes with the image of $b$. If $\tr(s)\neq0$, then there is, up to a scalar, at most one such square root for each sign, and it satisfies
+\[
+s\,yx^{-1}s=x^3y^3\quad\text{or}\quad s\,y^{-1}x^{-2}s=x^2y
+\]
+according to the sign. This is proved in Section~\ref{sec:matrices}. In Section~\ref{sec:proof} we show that $w$ does not commute with $b$ in $G$ and that the corresponding relations between $t$, $x$ and $y$ fail in $G$, by a homomorphism to the symmetric group of degree~$6$.
+
+\subsection*{Relation to earlier work}
+The group $G$ is an amalgamated product of the free groups $F$ and $\gen t$ over a cyclic subgroup, in other words a cyclically pinched one-relator group. If $u\in F_1$ and $v\in F_2$ are elements of free groups of finite rank at least $2$ that are neither primitive nor proper powers, then the amalgamated product of $F_1$ and $F_2$ with $u=v$ has a faithful representation in $\PSL_2(\mathbb R)$, by a theorem of Fine, Kreuzer and Rosenberger \cite[Theorem~2.1]{FKR}. This does not apply to $G$, because $\gen t$ has rank $1$ and $t^2$ is a proper power in it. Theorem~2.4 of Fine, Moldenhauer and Rosenberger \cite{FMR} concerns the case in which at least one of the two elements is not a proper power; a version for hyperbolic groups of $F$-type is \cite[Theorem~4.15]{FRW}. As we read Theorem~2.4, it does not agree with Theorem~\ref{main} and Remark~\ref{psl}. We may have misread a definition or an assumption. The case in which neither element is a proper power is not affected.
+
+That one-relator groups can fail to have faithful representations of degree $2$ is known for two generators. Button \cite[Proposition~4.2]{But} shows, by an argument based on results of Magnus, that this is the typical behaviour of random presentations with two generators and one relator. The group $G$ is not generated by two elements, since its abelianization is $\mathbb Z^2\oplus\mathbb Z/2$. The dimension of the variety of representations in $\SL_2(\mathbb C)$ of the groups $\gen{F,t\mid t^n=w}$ has been studied by Liriano, see \cite{Lir}.
+
+We found no earlier answer to the question. We searched the Kourovka Notebook of December 2026, arXiv, zbMATH, Zenodo, Hexagon, GitHub, the web, and the works that zbMATH and Semantic Scholar list as citing \cite{FMR}. We did not search MathSciNet or Google Scholar.
+
+\subsection*{Formalization}
+Theorem~\ref{main} has been formalized in Lean~4 with only the library mathlib as a dependency. The formal proof follows Sections~\ref{sec:matrices} and~\ref{sec:proof}. Section~\ref{sec:lean} gives the formal statement and says where the intermediate results are stated differently. The comparison with earlier work above and the remarks in Section~\ref{sec:remarks} are not part of the formal proof.
+
+\section{Two matrix relations}\label{sec:matrices}
+
+Let $K$ be a field. We write scalars for scalar matrices. For a $2\times2$ matrix $M$ over $K$ the Cayley--Hamilton theorem says that
+\begin{equation}\label{ch}
+M^2=\tr(M)\,M-\det M .
+\end{equation}
+
+\begin{lemma}\label{basic}
+Let $X$ and $Y$ be $2\times2$ matrices over $K$ with the same trace and the same determinant $\delta$. Then
+\begin{enumerate}
+\item $X(X-Y)Y=\delta(X-Y)$,
+\item $\tr(X^4Y^2)=\tr(X^2Y^4)$,
+\item $(X^4Y^2+\delta^3)\,Y=X\,(X^2Y^4+\delta^3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\tau$ be the common trace. By \eqref{ch},
+\[
+X^2Y-XY^2=(\tau X-\delta)Y-X(\tau Y-\delta)=\delta(X-Y),
+\]
+which is (i). By \eqref{ch} the matrices $X^2$ and $Y^2$ also have the same trace, and both have determinant $\delta^2$. So (i) applies to them and gives $X^4Y^2-X^2Y^4=\delta^2(X^2-Y^2)$. The right-hand side has trace $0$, and (ii) follows. If we apply (i) three times, we get $X^3(X-Y)Y^3=\delta^3(X-Y)$, that is, $X^4Y^3+\delta^3Y=X^3Y^4+\delta^3X$. This is (iii).
+\end{proof}
+
+\begin{proposition}\label{relations}
+Let $x,y,s\in\GL_2(K)$ with $\tr x=\tr y$, $\det x=\det y$ and $s^2=x^4y^2$. Then one of the following holds:
+\begin{enumerate}
+\item $s^2$ is a scalar matrix;
+\item $s\,yx^{-1}s=x^3y^3$;
+\item $s\,y^{-1}x^{-2}s=x^2y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\delta=\det x=\det y$ and $\sigma=\tr s$. If $\sigma=0$, then $s^2=-\det s$ by \eqref{ch}, and (i) holds. Let $\sigma\neq0$. From $(\det s)^2=\delta^6$ we get $\det s=\delta^3$ or $\det s=-\delta^3$, and \eqref{ch} says that
+\begin{equation}\label{root}
+\sigma s=x^4y^2+\det s .
+\end{equation}
+
+Suppose first that $\det s=\delta^3$. Put $n=x^{-1}sy$. By \eqref{root} and Lemma~\ref{basic}(iii),
+\[
+x\,(\sigma n)=\sigma sy=(x^4y^2+\delta^3)\,y=x\,(x^2y^4+\delta^3),
+\]
+hence $\sigma n=x^2y^4+\delta^3$. We have $\det n=\det s=\delta^3$. By Lemma~\ref{basic}(ii) the matrices $\sigma n$ and $\sigma s$ have the same trace, so $\tr n=\sigma$. Now \eqref{ch} gives
+\[
+n^2=\sigma n-\delta^3=x^2y^4 .
+\]
+Since $s=xny^{-1}$, it follows that $s\,yx^{-1}s=xn^2y^{-1}=x^3y^3$. This is (ii).
+
+Now suppose that $\det s=-\delta^3$. Put $h=x^2y$ and $z=sh^{-1}$. Then $\det h=\delta^3$ and $\det z=-1$. Since $x^4y^2=(x^2hx^{-2})h$, equation \eqref{root} gives
+\[
+\sigma z=(x^4y^2-\delta^3)h^{-1}=x^2hx^{-2}-\delta^3h^{-1}.
+\]
+By \eqref{ch} we have $\delta^3h^{-1}=\tr(h)-h$, and this matrix has trace $\tr h$. So $\sigma\tr z=\tr h-\tr h=0$ and $\tr z=0$. By \eqref{ch}, $z^2=1$. Therefore $s\,y^{-1}x^{-2}s=sh^{-1}s=z^2h=x^2y$, which is (iii).
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+We multiply permutations from right to left.
+
+\begin{lemma}\label{power}
+The element $w=a^4ba^2b^{-1}$ is not a proper power in $F$, and $w\neq1$.
+\end{lemma}
+
+\begin{proof}
+Let $w=v^m$ with $m\ge2$. The homomorphism $F\to\mathbb Z$ with $a\mapsto1$ and $b\mapsto0$ maps $w$ to $6$, so $m$ divides $6$. Hence $w$ is a square or a cube.
+
+The homomorphism $F\to\Alt(4)$ with $a\mapsto(1\,2\,3)$ and $b\mapsto(1\,2)(3\,4)$ maps $w$ to $(1\,3)(2\,4)$. This element has order $2$, and in $\Alt(4)$ no square has order~$2$. So $w$ is not a square. The homomorphism $F\to\Sym(3)$ with $a\mapsto(1\,2\,3)$ and $b\mapsto(1\,2)$ maps $w$ to $(1\,3\,2)$, which has order $3$, and in $\Sym(3)$ no cube has order~$3$. So $w$ is not a cube. Since $1=1^2$, we also get $w\ne1$.
+\end{proof}
+
+\begin{lemma}\label{fail}
+In $G$ we have
+\[
+wb\neq bw,\qquad t\,yx^{-1}t\neq x^3y^3,\qquad t\,y^{-1}x^{-2}t\neq x^2y,
+\]
+where $x=a$ and $y=bab^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Consider the permutations
+\[
+t\mapsto(1\,3\,5\,6\,2),\qquad a\mapsto(2\,4\,6\,3\,5),\qquad b\mapsto(1\,3\,6\,2)
+\]
+of six points. One checks that the images of $t^2$ and $a^4ba^2b^{-1}$ are both equal to $(1\,5\,2\,3\,6)$, so there is a homomorphism $\psi\colon G\to\Sym(6)$ with these values on the generators. The images of the two sides are
+\[
+\begin{array}{c|c|c}
+ & \text{left} & \text{right}\\\hline
+wb,\ bw & (1\,6\,3)(2\,5) & (1\,5)(2\,6\,3)\\
+t\,yx^{-1}t,\ x^3y^3 & (1\,6\,3\,5)(2\,4) & (1\,2)(3\,4\,6\,5)\\
+t\,y^{-1}x^{-2}t,\ x^2y & (1\,3)(2\,6\,5\,4) & (1\,3\,2\,5)(4\,6)
+\end{array}
+\]
+and they are different in all three cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The first two statements are Lemma~\ref{power}. Let $\rho\colon G\to\GL_2(K)$ be a homomorphism. The matrices $\rho(x)$ and $\rho(y)$ are conjugate, so they have the same trace and the same determinant, and $\rho(t)^2=\rho(x)^4\rho(y)^2$. We apply Proposition~\ref{relations}. In case (i) the matrix $\rho(w)$ is scalar, so $\rho(wb)=\rho(bw)$. In case (ii) we have $\rho(t\,yx^{-1}t)=\rho(x^3y^3)$, and in case (iii) $\rho(t\,y^{-1}x^{-2}t)=\rho(x^2y)$. By Lemma~\ref{fail}, $\rho$ is not injective.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+The statements in this section are not part of the formal proof.
+
+\begin{remark}\label{even}
+The same word serves for every even $n\ge2$. Let $G_n=\gen{F,t\mid t^n=w}$. The element $w$ has infinite order, since it is mapped to $6$ in the proof of Lemma~\ref{power}. So $G_n$ is the amalgamated product of $F$ and $\gen t$ with $w=t^n$. If $k$ is odd, then $t^{kn/2}$ is not a power of $t^n$. So the homomorphism $G\to G_n$ that is the identity on $F$ and maps $t$ to $t^{n/2}$ takes reduced words to reduced words, and it is injective by the normal form theorem. Hence $G_n$ is not linear of degree $2$ over any field. We do not know what happens for odd $n\geq3$, and we do not know for which words $w$ the group is linear of degree~$2$.
+\end{remark}
+
+\begin{remark}\label{psl}
+The group $G$ does not embed in $\PGL_2(K)$ either, and so it does not embed in $\PSL_2(\mathbb R)$. Let $G\to\PGL_2(K)$ be a homomorphism. A matrix over $K$ that is scalar over an extension field is scalar over $K$, so we may replace $K$ by its algebraic closure. We choose matrices $A,B,T$ that represent the images of $a,b,t$. Then $T^2=c\,A^4BA^2B^{-1}$ for some $c\in K^\times$. If we divide $T$ by a square root of $c$, we get a homomorphism $G\to\GL_2(K)$. As in the proof of Theorem~\ref{main}, its image satisfies one of three relations, and so does the image in $\PGL_2(K)$.
+\end{remark}
+
+\section{The formal statement}\label{sec:lean}
+
+In Lean the three notions in the question are defined as follows.
+\begin{quote}\small\begin{verbatim}
+def IsProperPower {G : Type*} [Group G] (w : G) : Prop :=
+  ∃ (v : G) (m : ℕ), 2 ≤ m ∧ w = v ^ m
+
+abbrev AdjoinNthRoot {α : Type*} (w : FreeGroup α) (n : ℕ) :=
+  let t := FreeGroup.of (none : Option α)
+  let ι := FreeGroup.map (some : α → Option α)
+  PresentedGroup {t ^ n * (ι w)⁻¹}
+
+def IsLinearOfDegreeTwo (G : Type*) [Group G] (K : Type*) [Field K] : Prop :=
+  ∃ ρ : G →* GL (Fin 2) K, Function.Injective ρ
+\end{verbatim}\end{quote}
+The generators of $\gen{F,t\mid t^n=w}$ are the generators of $F$, embedded by \lean{some}, and one further element \lean{none}, which is $t$. Theorem~\ref{main} is
+\begin{quote}\small\begin{verbatim}
+theorem not_linear_of_degree_two :
+    let a := FreeGroup.of (0 : Fin 2)
+    let b := FreeGroup.of (1 : Fin 2)
+    let w := a ^ 4 * b * a ^ 2 * b⁻¹
+    1 ≠ w ∧ ¬ IsProperPower w ∧
+      ∀ (K : Type u) [Field K], ¬ IsLinearOfDegreeTwo (AdjoinNthRoot w 2) K
+\end{verbatim}\end{quote}
+The theorem \lean{relation} is the consequence of Proposition~\ref{relations} that is needed here, with $x=a$, $y=bab^{-1}$, and $s^2b=bs^2$ in place of (i). The two cases with $\tr s\neq0$ are the theorems \lean{word\_pos} and \lean{word\_neg}. In place of the arguments with the orders of elements in Lemma~\ref{power}, Lean checks directly that the two images of $w$ are not a square and not a cube, respectively. It also checks the relation and the three inequalities in Lemma~\ref{fail}, but not the cycle decompositions given there. Another formal version of the question has been proposed for the Formal Conjectures project \cite{FC}.
+
+\begin{thebibliography}{9}
+\bibitem{Bau} G. Baumslag, \emph{On the residual nilpotence of certain one-relator groups}, Comm. Pure Appl. Math. \textbf{21} (1968), 491--506.
+\bibitem{But} J. O. Button, \emph{Minimal dimension faithful linear representations of common finitely presented groups}, \url{https://arxiv.org/abs/1610.03712v1}, 2016.
+\bibitem{FKR} B. Fine, M. Kreuzer and G. Rosenberger, \emph{Faithful real representations of cyclically pinched one-relator groups}, Int. J. Group Theory \textbf{3} (2014), 1--8.
+\bibitem{FMR} B. Fine, A. Moldenhauer and G. Rosenberger, \emph{Faithful real representations of groups of $F$-type}, Int. J. Group Theory \textbf{9} (2020), 143--155.
+\bibitem{FRW} B. Fine, G. Rosenberger and L. Wienke, \emph{Groups of $F$-type}, J. Groups Complex. Cryptol. \textbf{16} (2024), no.~1, 5:1--5:27.
+\bibitem{FC} The Formal Conjectures Authors, \emph{Formal Conjectures}, \url{https://github.com/google-deepmind/formal-conjectures}, pull request 11517, December 2026.
+\bibitem{JZ} A. Jaikin-Zapirain, \emph{Free $\mathbb Q$-groups are residually torsion-free nilpotent}, \url{https://arxiv.org/abs/2212.00402v3}, 2026.
+\bibitem{Kou} E. I. Khukhro and V. D. Mazurov (eds.), \emph{Unsolved problems in group theory. The Kourovka notebook}, \url{https://arxiv.org/abs/1401.0300v52}, 2026.
+\bibitem{Lir} S. Liriano, \emph{Dimension formula for the representation variety $R_{\SL_2(\mathbb C)}(G)$ of a general cyclically pinched one-relator group}, \url{https://arxiv.org/abs/2612.31779v1}, 2026.
+\end{thebibliography}
+\end{document}
