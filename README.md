@@ -11,16 +11,16 @@
 ## Details
 
 - **Terms:** a group is linear of degree 2 over a field K if it is isomorphic to a subgroup of GL₂(K). An element is a proper power if it is vᵐ for some v and some m ≥ 2.
-- **In Lean:** the answer above, for every field, with only mathlib as a dependency.
-- **Only on paper:** the same word works for every even n, and the group for n = 2 does not embed in PGL₂(K) either. These are remarks in the paper.
+- **In Lean:** the answer above, for every field, with only mathlib as a dependency. Also that the group does not embed in PGL₂(K) for any field K, nor in PSL₂(ℝ).
+- **Only on paper:** the same word works for every even n. This is a remark in the paper.
 - **Not covered:** odd n ≥ 3, which words w give a group that is linear of degree 2, and matrices of larger size.
-- **Known before:** Jaikin-Zapirain proved that all finitely generated subgroups of the free ℚ-group are linear over ℤ, which covers these groups. That theorem gives no uniform bound on the degree. The paper also mentions work of Button and of Liriano. We found no earlier answer, but could not search everywhere.
-- **Comparison:** the paper compares the theorem with work of Fine, Kreuzer, Moldenhauer, Rosenberger and Wienke on faithful real representations. As we read Theorem 2.4 of Fine, Moldenhauer and Rosenberger (2020), it does not agree with ours. We may have misread a definition or an assumption.
+- **Known before:** Jaikin-Zapirain proved that all finitely generated subgroups of the free ℚ-group are linear over ℤ, which covers these groups. That theorem gives no uniform bound on the degree. The paper also mentions work of Button and of Liriano. Apart from the 2020 theorem mentioned below and its later version, as we read them, we found no earlier answer, but could not search everywhere.
+- **Comparison:** the paper compares the theorem with work of Fine, Kreuzer, Moldenhauer, Rosenberger and Wienke on faithful real representations. As we read Theorem 2.4 of Fine, Moldenhauer and Rosenberger (2020), it does not agree with ours. We also translated its statement into Lean as we read it ([`Theorem24AsRead`](RootAdjunction/Theorem24AsRead.lean)), and Lean derives `False` from that translation. We may have misread a definition or an assumption.
 - **Written by:** Claude Opus 5.6 wrote the proof, the Lean proof and the paper. GPT-6.3 Astra wrote the Lean statement. Not peer reviewed.
 
 ## Checking the Lean proof
 
-[`RootAdjunctionChallenge.lean`](RootAdjunctionChallenge.lean) holds only the definitions and the statement, so that is the file to read. To build the proof:
+[`RootAdjunctionChallenge.lean`](RootAdjunctionChallenge.lean) holds only the definitions and the statements, so that is the file to read. To build the proof:
 
     lake exe cache get
     lake build

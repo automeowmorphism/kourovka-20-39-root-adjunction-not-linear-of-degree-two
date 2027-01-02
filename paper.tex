@@ -6,6 +6,10 @@
 \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
 \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
 \DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{2295}{\ensuremath{\oplus}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
 \DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
 \DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
 \DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
@@ -20,7 +24,7 @@
 \subjclass[2020]{Primary 20E06; Secondary 20F05, 20H20, 68V20}
 \keywords{free group, adjoining roots, linear group, one-relator group, Kourovka Notebook, Lean}
 \thanks{\textsuperscript{*}The proof, the Lean formalization and the text were produced by AI models: GPT-6.3 Astra (OpenAI) and Claude Opus 5.6 (Anthropic).}
-\thanks{The proof of the main theorem has been checked in Lean.}
+\thanks{The proofs of Theorem~\ref{main} and Proposition~\ref{psl} have been checked in Lean.}
 \dedicatory{\normalsize\upshape Hang Lu Su\textsuperscript{*}}
 \date{December 2026}
 
@@ -48,21 +52,21 @@ has no faithful representation in $\GL_2(K)$.
 The question is motivated by another one, whether the free $\mathbb Q$-group $F^{\mathbb Q}$ is linear over a field \cite[13.39(b)]{Kou}. That group arises from $F$ by adjoining roots repeatedly. Jaikin-Zapirain proved that all its finitely generated subgroups are linear over $\mathbb Z$ \cite[Theorem~6.1]{JZ}. That theorem gives no uniform bound on the degree. For the subgroups of $F^{\mathbb Q}$ of the form $\gen{F,t\mid t^n=u}$, G.~Baumslag proved that the Magnus homomorphism into a ring of power series is injective \cite{Bau}; we rely here on the account in \cite[13.39]{Kou}. Theorem~\ref{main} says nothing about representations of degree greater than $2$, so it does not settle whether $F^{\mathbb Q}$ is linear over a field.
 
 \subsection*{Why there is an obstruction}
-Put $x=a$ and $y=bab^{-1}$, so that $w=x^4y^2$. In every representation the images of $x$ and $y$ are conjugate, and so they have the same trace and the same determinant $\delta$. By the Cayley--Hamilton theorem a square root $s$ of a $2\times2$ matrix $u$ satisfies $\tr(s)\,s=u+\det(s)$. Let $u=x^4y^2$, so that $\det s=\pm\delta^3$. If $\tr(s)=0$, then $u$ is scalar and commutes with the image of $b$. If $\tr(s)\neq0$, then there is, up to a scalar, at most one such square root for each sign, and it satisfies
+Put $x=a$ and $y=bab^{-1}$, so that $w=x^4y^2$. In every representation the images of $x$ and $y$ are conjugate, and so they have the same trace and the same determinant $\delta$. By the Cayley--Hamilton theorem a square root $s$ of a $2\times2$ matrix $u$ satisfies $\tr(s)\,s=u+\det(s)$. Let $u=x^4y^2$, so that $\det s=\pm\delta^3$. If $\tr(s)=0$, then $u$ is scalar and commutes with the image of $b$. If $\tr(s)\neq0$, then $s$ satisfies
 \[
 s\,yx^{-1}s=x^3y^3\quad\text{or}\quad s\,y^{-1}x^{-2}s=x^2y
 \]
 according to the sign. This is proved in Section~\ref{sec:matrices}. In Section~\ref{sec:proof} we show that $w$ does not commute with $b$ in $G$ and that the corresponding relations between $t$, $x$ and $y$ fail in $G$, by a homomorphism to the symmetric group of degree~$6$.
 
 \subsection*{Relation to earlier work}
-The group $G$ is an amalgamated product of the free groups $F$ and $\gen t$ over a cyclic subgroup, in other words a cyclically pinched one-relator group. If $u\in F_1$ and $v\in F_2$ are elements of free groups of finite rank at least $2$ that are neither primitive nor proper powers, then the amalgamated product of $F_1$ and $F_2$ with $u=v$ has a faithful representation in $\PSL_2(\mathbb R)$, by a theorem of Fine, Kreuzer and Rosenberger \cite[Theorem~2.1]{FKR}. This does not apply to $G$, because $\gen t$ has rank $1$ and $t^2$ is a proper power in it. Theorem~2.4 of Fine, Moldenhauer and Rosenberger \cite{FMR} concerns the case in which at least one of the two elements is not a proper power; a version for hyperbolic groups of $F$-type is \cite[Theorem~4.15]{FRW}. As we read Theorem~2.4, it does not agree with Theorem~\ref{main} and Remark~\ref{psl}. We may have misread a definition or an assumption. The case in which neither element is a proper power is not affected.
+The group $G$ is an amalgamated product of the free groups $F$ and $\gen t$ over a cyclic subgroup, in other words a cyclically pinched one-relator group. If $u\in F_1$ and $v\in F_2$ are elements of free groups of finite rank at least $2$ that are neither primitive nor proper powers, then the amalgamated product of $F_1$ and $F_2$ with $u=v$ has a faithful representation in $\PSL_2(\mathbb R)$, by a theorem of Fine, Kreuzer and Rosenberger \cite[Theorem~2.1]{FKR}. This does not apply to $G$, because $\gen t$ has rank $1$ and $t^2$ is a proper power in it. Theorem~2.4 of Fine, Moldenhauer and Rosenberger \cite{FMR} concerns the case in which at least one of the two elements is not a proper power; a version for hyperbolic groups of $F$-type is \cite[Theorem~4.15]{FRW}. As we read Theorem~2.4, it does not agree with Theorem~\ref{main} and Proposition~\ref{psl}. We also translated its statement into Lean as we read it, and Lean derives False from that translation. We may have misread a definition or an assumption. The case in which neither element is a proper power is not affected.
 
 That one-relator groups can fail to have faithful representations of degree $2$ is known for two generators. Button \cite[Proposition~4.2]{But} shows, by an argument based on results of Magnus, that this is the typical behaviour of random presentations with two generators and one relator. The group $G$ is not generated by two elements, since its abelianization is $\mathbb Z^2\oplus\mathbb Z/2$. The dimension of the variety of representations in $\SL_2(\mathbb C)$ of the groups $\gen{F,t\mid t^n=w}$ has been studied by Liriano, see \cite{Lir}.
 
-We found no earlier answer to the question. We searched the Kourovka Notebook of December 2026, arXiv, zbMATH, Zenodo, Hexagon, GitHub, the web, and the works that zbMATH and Semantic Scholar list as citing \cite{FMR}. We did not search MathSciNet or Google Scholar.
+Apart from Theorem~2.4 of \cite{FMR} and its version in \cite{FRW}, as we read them, we found no earlier answer to the question. We searched the Kourovka Notebook of December 2026, arXiv, zbMATH, Zenodo, Hexagon, GitHub, the web, and the works that zbMATH and Semantic Scholar list as citing \cite{FMR}. We did not search MathSciNet or Google Scholar.
 
 \subsection*{Formalization}
-Theorem~\ref{main} has been formalized in Lean~4 with only the library mathlib as a dependency. The formal proof follows Sections~\ref{sec:matrices} and~\ref{sec:proof}. Section~\ref{sec:lean} gives the formal statement and says where the intermediate results are stated differently. The comparison with earlier work above and the remarks in Section~\ref{sec:remarks} are not part of the formal proof.
+Theorem~\ref{main} and Proposition~\ref{psl} have been formalized in Lean~4 with only the library mathlib as a dependency. The formal proof follows Sections~\ref{sec:matrices} and~\ref{sec:proof} and the proof of Proposition~\ref{psl}. Section~\ref{sec:lean} gives the formal statements and says where the intermediate results are stated differently. The comparison with earlier work above, apart from the translation of \cite[Theorem~2.4]{FMR}, and Remark~\ref{even} are not part of the formal proof.
 
 \section{Two matrix relations}\label{sec:matrices}
 
@@ -165,17 +169,21 @@ The first two statements are Lemma~\ref{power}. Let $\rho\colon G\to\GL_2(K)$ be
 
 \section{Remarks}\label{sec:remarks}
 
-The statements in this section are not part of the formal proof.
+Remark~\ref{even} is not part of the formal proof. Proposition~\ref{psl} is.
 
 \begin{remark}\label{even}
 The same word serves for every even $n\ge2$. Let $G_n=\gen{F,t\mid t^n=w}$. The element $w$ has infinite order, since it is mapped to $6$ in the proof of Lemma~\ref{power}. So $G_n$ is the amalgamated product of $F$ and $\gen t$ with $w=t^n$. If $k$ is odd, then $t^{kn/2}$ is not a power of $t^n$. So the homomorphism $G\to G_n$ that is the identity on $F$ and maps $t$ to $t^{n/2}$ takes reduced words to reduced words, and it is injective by the normal form theorem. Hence $G_n$ is not linear of degree $2$ over any field. We do not know what happens for odd $n\geq3$, and we do not know for which words $w$ the group is linear of degree~$2$.
 \end{remark}
 
-\begin{remark}\label{psl}
-The group $G$ does not embed in $\PGL_2(K)$ either, and so it does not embed in $\PSL_2(\mathbb R)$. Let $G\to\PGL_2(K)$ be a homomorphism. A matrix over $K$ that is scalar over an extension field is scalar over $K$, so we may replace $K$ by its algebraic closure. We choose matrices $A,B,T$ that represent the images of $a,b,t$. Then $T^2=c\,A^4BA^2B^{-1}$ for some $c\in K^\times$. If we divide $T$ by a square root of $c$, we get a homomorphism $G\to\GL_2(K)$. As in the proof of Theorem~\ref{main}, its image satisfies one of three relations, and so does the image in $\PGL_2(K)$.
-\end{remark}
+\begin{proposition}\label{psl}
+For every field $K$ the group $G$ does not embed in $\PGL_2(K)$. In particular, it does not embed in $\PSL_2(\mathbb R)$.
+\end{proposition}
 
-\section{The formal statement}\label{sec:lean}
+\begin{proof}
+Let $\rho\colon G\to\PGL_2(K)$ be a homomorphism. We choose matrices $A,B,T$ in $\GL_2(K)$ that represent the images of $a,b,t$. Then $T^2c=A^4BA^2B^{-1}$ for some $c\in K^\times$. Let $d$ be a square root of $c$ in the algebraic closure $\overline K$ of $K$, and let $T'=dT$. Then $T'^2=A^4BA^2B^{-1}$. As in the proof of Theorem~\ref{main}, the matrices $A,B,T'$ satisfy one of three relations. So the images of $A,B,T$ in $\PGL_2(\overline K)$ satisfy the same relation. Two invertible matrices over $K$ that agree up to a scalar over $\overline K$ agree up to a scalar over $K$, so $\rho(a),\rho(b),\rho(t)$ satisfy this relation as well. By Lemma~\ref{fail}, $\rho$ is not injective. The second statement follows, because $\PSL_2(\mathbb R)$ embeds in $\PGL_2(\mathbb R)$.
+\end{proof}
+
+\section{The formal statements}\label{sec:lean}
 
 In Lean the three notions in the question are defined as follows.
 \begin{quote}\small\begin{verbatim}
@@ -199,7 +207,48 @@ theorem not_linear_of_degree_two :
     1 ≠ w ∧ ¬ IsProperPower w ∧
       ∀ (K : Type u) [Field K], ¬ IsLinearOfDegreeTwo (AdjoinNthRoot w 2) K
 \end{verbatim}\end{quote}
-The theorem \lean{relation} is the consequence of Proposition~\ref{relations} that is needed here, with $x=a$, $y=bab^{-1}$, and $s^2b=bs^2$ in place of (i). The two cases with $\tr s\neq0$ are the theorems \lean{word\_pos} and \lean{word\_neg}. In place of the arguments with the orders of elements in Lemma~\ref{power}, Lean checks directly that the two images of $w$ are not a square and not a cube, respectively. It also checks the relation and the three inequalities in Lemma~\ref{fail}, but not the cycle decompositions given there. Another formal version of the question has been proposed for the Formal Conjectures project \cite{FC}.
+Proposition~\ref{psl} is the following two theorems.
+\begin{quote}\small\begin{verbatim}
+theorem not_embeds_in_pgl :
+    let a := FreeGroup.of (0 : Fin 2)
+    let b := FreeGroup.of (1 : Fin 2)
+    let w := a ^ 4 * b * a ^ 2 * b⁻¹
+    ∀ (K : Type u) [Field K],
+      ¬ ∃ ρ : AdjoinNthRoot w 2 →* PGL(2, K), Function.Injective ρ
+
+theorem not_embeds_in_psl_real :
+    let a := FreeGroup.of (0 : Fin 2)
+    let b := FreeGroup.of (1 : Fin 2)
+    let w := a ^ 4 * b * a ^ 2 * b⁻¹
+    ¬ ∃ ρ : AdjoinNthRoot w 2 →* PSL(2, ℝ), Function.Injective ρ
+\end{verbatim}\end{quote}
+Here \lean{PGL(2, K)} and \lean{PSL(2, ℝ)} are mathlib's groups, the quotients of $\GL_2(K)$ and $\SL_2(\mathbb R)$ by their centres.
+
+The translation of \cite[Theorem~2.4]{FMR}, as we read it, is the following definition \lean{Theorem24AsRead}. It is in the file \lean{RootAdjunction/Theorem24AsRead.lean}.
+\begin{quote}\small\begin{verbatim}
+def IsPrimitive {G : Type} [Group G] (u : G) : Prop :=
+  ∃ (ι : Type) (B : FreeGroupBasis ι G) (i : ι), B i = u
+
+abbrev CyclicallyPinched {m n : ℕ}
+    (u : FreeGroup (Fin m)) (v : FreeGroup (Fin n)) :=
+  let ιa := FreeGroup.map (Sum.inl : Fin m → Fin m ⊕ Fin n)
+  let ιb := FreeGroup.map (Sum.inr : Fin n → Fin m ⊕ Fin n)
+  PresentedGroup {ιa u * (ιb v)⁻¹}
+
+def Theorem24AsRead : Prop :=
+  ∀ (m n : ℕ), 1 ≤ m → 1 ≤ n →
+    ∀ (u : FreeGroup (Fin m)) (v : FreeGroup (Fin n)),
+      FreeGroup.IsCyclicallyReduced u.toWord →
+      FreeGroup.IsCyclicallyReduced v.toWord →
+      u ≠ 1 → ¬ IsPrimitive u → v ≠ 1 → ¬ IsPrimitive v →
+      ¬ IsProperPower u ∨ ¬ IsProperPower v →
+      ∃ φ : CyclicallyPinched u v →* PSL(2, ℝ), Function.Injective φ
+
+theorem false_of_theorem24AsRead (h : Theorem24AsRead) : False
+\end{verbatim}\end{quote}
+We take $F_1$ to be free on $a_1,\dots,a_m$, and we ask $u$ and $v$ to be cyclically reduced, as in the definition of these groups in \cite{FMR}. The proof of \lean{false\_of\_theorem24AsRead} takes $u=w$ and $v=t^2$ and uses Proposition~\ref{psl}. Theorem~\ref{main} and Proposition~\ref{psl} do not depend on \lean{Theorem24AsRead}.
+
+The theorem \lean{relation} is the consequence of Proposition~\ref{relations} that is needed here, with $x=a$, $y=bab^{-1}$, and $s^2b=bs^2$ in place of (i). The two cases with $\tr s\neq0$ are the theorems \lean{word\_pos} and \lean{word\_neg}. The theorem \lean{relation\_pgl} is the same consequence in $\PGL_2(K)$. In place of the arguments with the orders of elements in Lemma~\ref{power}, Lean checks directly that the two images of $w$ are not a square and not a cube, respectively. It also checks the relation and the three inequalities in Lemma~\ref{fail}, but not the cycle decompositions given there. Another formal version of the question has been proposed for the Formal Conjectures project \cite{FC}.
 
 \begin{thebibliography}{9}
 \bibitem{Bau} G. Baumslag, \emph{On the residual nilpotence of certain one-relator groups}, Comm. Pure Appl. Math. \textbf{21} (1968), 491--506.

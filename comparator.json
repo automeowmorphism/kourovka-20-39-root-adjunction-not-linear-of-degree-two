@@ -1,6 +1,8 @@
 {
   "challenge_module": "RootAdjunctionChallenge",
   "solution_module": "RootAdjunction",
-  "theorem_names": ["RootAdjunction.not_linear_of_degree_two"],
+  "theorem_names": ["RootAdjunction.not_linear_of_degree_two",
+    "RootAdjunction.not_embeds_in_pgl", "RootAdjunction.not_embeds_in_psl_real",
+    "RootAdjunction.false_of_theorem24AsRead"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }
